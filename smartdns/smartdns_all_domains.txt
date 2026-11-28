@@ -362,6 +362,7 @@ ai.dev
 ai.google.dev
 ai.studio
 aicoin.com
+aicu.cc
 aidc.com.tw
 aihub.top
 aimoon.com
@@ -2477,6 +2478,7 @@ cmx.im
 cn
 cn-playnow.com.cn
 cn-proxy.com
+cn.download.nvidia.com
 cn.streetvoice.com
 cn163.net
 cn2.streetvoice.com
@@ -2762,6 +2764,7 @@ daliulian.org
 danemarket.com
 dangdang.com
 danke4china.net
+danmakus.com
 danmarkbeatsbydrdre.com
 danwei.org
 daoc.net
@@ -3991,6 +3994,7 @@ fnac.be
 fnac.com
 fnacebook.com
 fochk.org
+focuschina.com
 focustaiwan.tw
 focusvpn.com
 fofg-europe.net
@@ -4296,6 +4300,7 @@ gaywatch.com
 gazotube.com
 gcc.org.hk
 gclooney.com
+gcloudsvcs.com
 gclubs.com
 gcmasia.com
 gcpnews.com
@@ -4822,6 +4827,7 @@ gsp4-cn.ls.apple.com.edgekey.net
 gspe1-ssl.ls.apple.com
 gstatic.cn
 gstatic.com
+gstore.val.manlaxy.com
 gtimg.com
 gtm.oasisfeng.com
 gtricks.com
@@ -6506,6 +6512,7 @@ maddenrewards.com
 maddenseason.info
 maddenseason.net
 maddenseason.org
+made-in-china.com
 madewithcode.com
 madonna-av.com
 madou.club
@@ -6710,6 +6717,7 @@ microsoft.com
 microsoftonline.com
 microsoftpersonalcontent.com
 microvpn.com
+micstatic.com
 micstl.com
 middle-way.net
 midentsolutions.com
@@ -8962,6 +8970,7 @@ soul-plus.net
 soulcaliburhentai.net
 soulogic.com
 soumo.info
+soundcloud.cloud
 soundcloud.com
 soundofhope.kr
 soundofhope.org
@@ -8978,6 +8987,7 @@ southnews.com.tw
 sovec.net
 sowers.org.hk
 soylent.com
+spacedesk.net
 spaceforce.mil
 spacex.com
 spankbang.com
@@ -9762,6 +9772,7 @@ tracking-location.com
 tracking-protection.cdn.mozilla.net
 tracking.miui.com
 tradeblock.com
+trademessenger.com
 traderjoexyz.com
 tradeup.com
 tradevip1.com
@@ -10199,6 +10210,7 @@ vds.rightster.com
 veed.io
 vegasred.com
 velkaepocha.sk
+vemic.com
 venbbs.com
 venchina.com
 venetianmacao.com
