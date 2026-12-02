@@ -1,3 +1,4 @@
+
 name: Sync and Convert AI Rules
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   convert-rules:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,6 +26,7 @@ jobs:
       - name: Process Rules
         run: |
           mkdir -p ruleset
+
           FILES=(
             "Anthropic.yaml"
             "AppleIntelligence.yaml"
@@ -37,168 +40,265 @@ jobs:
             "Windsurf.yaml"
             "xAI.yaml"
           )
+
           BASE_URL="https://raw.githubusercontent.com/SkywalkerJi/Clash-Rules/master/AI"
+
           for FILE in "${FILES[@]}"; do
             echo "Processing: $FILE"
-            curl -sL "$BASE_URL/$FILE" | \
+
+            curl -fsSL "$BASE_URL/$FILE" | \
             tr -d '\r' | \
             sed -E 's/^[[:space:]]*- //g' | \
             grep -Ev "^(payload|#|[[:space:]]*$|[[:space:]]*[\{\}\[\]])" | \
             sed 's/^[[:space:]]*//;s/[[:space:]]*$//' > "ruleset/${FILE%.yaml}.list"
           done
-          
+
       - name: Generate SmartDNS
         run: |
           cat << 'EOF' > generate_smartdns.py
           import re
           import os
+          import sys
           import yaml
           import requests
-          
+
           # ==================== 配置区域 ====================
-          INI_FILE = "urltest.ini" 
+
+          INI_FILE = "urltest.ini"
           KEYWORD_MAP_FILE = "smartdns/domain_keywords_to_domain.yml"
-          TARGET_KEYS = [
-              "🟢 直接连接", "🚀 节点选择", "🤖 AI服务", "📈 股票相关", 
-              "🌍 国际媒体", "🚄️ 国外网站", "⭐️ 海外AI", "👯‍♂️ TikTok",
-              "🍎 苹果", "😊 微软", "🎁 Copilot", "🎮 Xbox", "📧 Telegram", 
-              "💻 NETFLIX", "🎰 任天堂", "🎮 Steam", "🕹️ Game", "📺 emby", "📺 XPTV"
+
+          # 归类到直连的策略组
+          DIRECT_KEYS = [
+              "🟢 直接连接",
+              "🌏 国内媒体",
+              "📺 XPTV"
           ]
+
+          # 所有需要处理的策略组
+          TARGET_KEYS = [
+              "🟢 直接连接",
+              "🚀 节点选择",
+              "🤖 AI服务",
+              "📈 股票相关",
+              "🌍 国际媒体",
+              "🚄️ 国外网站",
+              "⭐️ 海外AI",
+              "👯‍♂️ TikTok",
+              "🍎 苹果",
+              "😊 微软",
+              "🎁 Copilot",
+              "🎮 Xbox",
+              "📧 Telegram",
+              "💻 NETFLIX",
+              "🎰 任天堂",
+              "🎮 Steam",
+              "🕹️ Game",
+              "📺 emby",
+              "📺 XPTV",
+              "国内媒体"
+          ]
+
           OUTPUT_DIR = "smartdns"
-          OUTPUT_FILE = "smartdns_all_domains.txt"
+          OUTPUT_DIRECT_FILE = "smartdns_direct.txt"
+          OUTPUT_PROXY_FILE = "smartdns_proxy.txt"
+
           # ==================================================
-          
+
           os.makedirs(OUTPUT_DIR, exist_ok=True)
-          
-          # 1. 加载本地的关键字字典
+
+          # 1. 加载本地关键字字典
           keyword_dict = {}
+
           if os.path.exists(KEYWORD_MAP_FILE):
               try:
                   with open(KEYWORD_MAP_FILE, 'r', encoding='utf-8') as y_f:
                       yaml_data = yaml.safe_load(y_f)
                       keyword_dict = yaml_data.get('keywords', {}) if yaml_data else {}
+
                   print(f"成功加载本地字典，包含 {len(keyword_dict)} 个关键字映射。")
+
               except Exception as e:
                   print(f"错误: 读取 YAML 字典文件失败: {e}")
-                  exit(1)
+                  sys.exit(1)
           else:
               print(f"提示: 未找到字典文件 {KEYWORD_MAP_FILE}，将无法映射关键字。")
-          
+
+          # 2. 检查 INI 文件
           if not os.path.exists(INI_FILE):
               print(f"错误: 找不到配置文件 {INI_FILE}")
-              exit(1)
-          
-          # 2. 解析 subconverter ini (同时匹配远程 URL 和本地相对路径文件)
-          pattern = re.compile(r'^\s*surge_ruleset\s*=\s*([^,]+)\s*,\s*([^\s]+)')
-          rulesets = {} 
-          
+              sys.exit(1)
+
+          # 3. 解析 subconverter INI
+          pattern = re.compile(
+              r'^\s*surge_ruleset\s*=\s*([^,]+)\s*,\s*([^\s]+)'
+          )
+
+          rulesets = {}
+
           with open(INI_FILE, 'r', encoding='utf-8') as f:
               for line in f:
                   match = pattern.match(line)
+
                   if match:
                       key = match.group(1).strip()
                       path_or_url = match.group(2).strip()
-                      if key not in rulesets:
-                          rulesets[key] = []
-                      rulesets[key].append(path_or_url)
-          
-          all_domains = set()
-          unmapped_keywords = {} 
-          
-          # 3. 获取并解析各个规则文件内容
+
+                      rulesets.setdefault(key, []).append(path_or_url)
+
+          # 4. 初始化域名集合
+          direct_domains = set()
+          proxy_domains = set()
+          unmapped_keywords = {}
+
+          # 5. 获取并解析规则文件
           for key in TARGET_KEYS:
+
               if key not in rulesets:
+                  print(f"⚠️ 未在 INI 中找到策略组: {key}")
                   continue
-              
+
               for source in rulesets[key]:
+
                   content = ""
-                  # 判断是远程 URL 还是本地文件
-                  if source.startswith("http://") or source.startswith("https://"):
+
+                  if source.startswith(("http://", "https://")):
                       print(f"正在下载并解析 [{key}]: {source}")
+
                       try:
                           response = requests.get(source, timeout=30)
                           response.raise_for_status()
                           content = response.text
+
                       except Exception as e:
                           print(f"❌ 下载失败 {source}: {e}")
-                          continue
+                          sys.exit(1)
+
                   else:
-                      # 处理本地文件路径（例如 ruleset/OpenAI.list）
                       if os.path.exists(source):
                           print(f"正在读取本地并解析 [{key}]: {source}")
+
                           with open(source, 'r', encoding='utf-8') as local_f:
                               content = local_f.read()
                       else:
                           print(f"⚠️ 跳过未找到的源 [{key}]: {source}")
                           continue
-          
+
                   for line in content.splitlines():
+
                       line = line.strip()
+
                       if not line or line.startswith("#") or line.startswith("//"):
                           continue
-                      
+
                       parts = [p.strip() for p in line.split(',')]
+
                       if len(parts) < 2:
                           continue
-                      
+
                       rule_type = parts[0].upper()
                       rule_value = parts[1]
-          
+
+                      extracted_domains = set()
+
                       if rule_type in ["DOMAIN", "DOMAIN-SUFFIX"]:
-                          all_domains.add(rule_value.lstrip('.'))
-                      
+                          extracted_domains.add(rule_value.lstrip('.'))
+
                       elif rule_type == "DOMAIN-KEYWORD":
+
                           kw = rule_value.lower()
+
                           if kw in keyword_dict and keyword_dict[kw]:
+
                               for mapped_domain in keyword_dict[kw]:
-                                  all_domains.add(mapped_domain.lstrip('.'))
+                                  extracted_domains.add(mapped_domain.lstrip('.'))
+
                           else:
-                              if key not in unmapped_keywords:
-                                  unmapped_keywords[key] = set()
-                              unmapped_keywords[key].add(rule_value)
-          
-          # ==================== 未知关键字审计日志 ====================
+                              unmapped_keywords.setdefault(key, set()).add(rule_value)
+
+                      # 根据策略组分类
+                      if key in DIRECT_KEYS:
+                          direct_domains.update(extracted_domains)
+                      else:
+                          proxy_domains.update(extracted_domains)
+
+          # 6. 未知关键字审计日志
           print("\n==================== ⚠️ 关键字字典审计日志 ====================")
+
           if unmapped_keywords:
+
               print("发现以下上游新增的 KEYWORD 规则未在本地 YAML 字典中定义！")
-              print("这些关键字【已被跳过】，请尽快将其补充至 smartdns/domain_keywords_to_domain.yml 中:\n")
+              print("这些关键字已被跳过，请补充至字典文件：\n")
+
               for key, keywords in unmapped_keywords.items():
+
                   print(f"策略组 [{key}]:")
+
                   for kw in sorted(keywords):
                       print(f"  - {kw}")
+
                   print("")
+
           else:
-              print("🎉 完美！所有上游规则集中的 KEYWORD 均已在本地 YAML 字典中成功映射。")
+              print("🎉 所有 KEYWORD 均已成功映射。")
+
           print("==============================================================\n")
-          
-          # ==================== 统一写入 SmartDNS 文件 ====================
-          output_path = os.path.join(OUTPUT_DIR, OUTPUT_FILE)
-          with open(output_path, 'w', encoding='utf-8') as out_f:
-              for domain in sorted(all_domains):
-                  out_f.write(f"{domain}\n")
-          
-          print(f"🎉 成功！所有合并去重后的域名（含映射域名）共计 {len(all_domains)} 个。")
-          print(f"已保存至: {output_path}")
+
+          # 7. 写入文件
+          def write_domains(filename, domains):
+
+              output_path = os.path.join(OUTPUT_DIR, filename)
+
+              with open(output_path, 'w', encoding='utf-8') as out_f:
+
+                  for domain in sorted(domains):
+                      out_f.write(f"{domain}\n")
+
+              print(f"🎉 {filename}: 共计 {len(domains)} 个域名")
+              print(f"已保存至: {output_path}")
+
+          write_domains(OUTPUT_DIRECT_FILE, direct_domains)
+          write_domains(OUTPUT_PROXY_FILE, proxy_domains)
+
+          # 8. 交叉检查
+          overlap = direct_domains & proxy_domains
+
+          print("\n==================== 域名统计 ====================")
+          print(f"直连域名数量: {len(direct_domains)}")
+          print(f"代理域名数量: {len(proxy_domains)}")
+          print(f"重复域名数量: {len(overlap)}")
+
+          if overlap:
+              print("\n⚠️ 以下域名同时出现在直连和代理规则中:")
+              for domain in sorted(overlap):
+                  print(f"  - {domain}")
+
+          print("==================================================")
+
           EOF
+
           python generate_smartdns.py
-          
+
       - name: Commit and Push
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          
-          # 1. 强删临时脚本
+
+          # 删除临时脚本及旧版输出文件
           rm -f generate_smartdns.py
-          
-          # 2. 将生成的 txt 以及第一步转换的本地规则一同加入暂存区
-          git add smartdns/smartdns_all_domains.txt
+          rm -f smartdns/smartdns_all_domains.txt
+
+          # 添加新生成的文件
+          git add smartdns/smartdns_direct.txt
+          git add smartdns/smartdns_proxy.txt
+
+          # 添加第一步转换的本地规则
           if [ -d "ruleset" ]; then
             git add ruleset/*.list
           fi
-          
-          # 3. 精准判断提交
+
+          # 提交所有变更，包括旧文件删除
           if ! git diff --cached --quiet; then
-            git commit -m "Update merged SmartDNS rules and local lists: $(date +%Y-%m-%d)"
+            git commit -m "Update SmartDNS rules: $(date +%Y-%m-%d)"
             git push
           else
             echo "🎉 所有规则文件均无变化，跳过本次 Commit。"
