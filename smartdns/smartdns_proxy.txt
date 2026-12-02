@@ -106,7 +106,6 @@
 2drdrebeats.com
 2du5.com
 2lipstube.com
-2mdn.net
 2shared.com
 2waky.com
 3-a.net
@@ -526,7 +525,6 @@ aplestore.com
 aplleipods.com
 aplusvpn.com
 apole.com
-app-measurement.com
 app-measurement.net
 app-store.wang
 app.heywire.com
@@ -1486,7 +1484,6 @@ bigone.com
 bigsound.org
 biitii.com
 bild.de
-bilibili.tv
 bilinovel.com
 biliworld.com
 binance.cc
@@ -2459,7 +2456,6 @@ cryptoslam.io
 crysis.jp
 csc.com.tw
 csdparty.com
-csgo.wmsj.cn
 csis.org
 csmonitor.com
 csp.withgoogle.com
@@ -2762,8 +2758,6 @@ dkbeatsbydre.com
 dkr.com
 dl-iphone.com
 dl-laby.jp
-dl.steam.clngaa.com
-dl.steam.ksyna.com
 dlfacebook.com
 dlive.tv
 dlsite.com
@@ -2826,7 +2820,6 @@ dorjeshugden.com
 dot-mac.de
 dot.sb
 dota2.com
-dota2.wmsj.cn
 dotfacebook.com
 dotfacebook.net
 dotgov.gov
@@ -3142,8 +3135,6 @@ eosflare.io
 eospark.com
 eostracker.io
 epac.to
-epicgames.com
-epicgames.dev
 episcopalchurch.org
 epochhk.com
 epochtimes-bg.com
@@ -4721,7 +4712,6 @@ hellotxt.com
 hellouk.org
 helpeachpeople.com
 helplinfen.com
-helpshift.com
 helpster.de
 helpzhuling.org
 hembed.com
@@ -5042,8 +5032,6 @@ ibooksauthor.com
 ibros.org
 ibtimes.com
 ibvpn.com
-ibytedtos.com
-ibyteimg.com
 icams.com
 icdf.org.tw
 icedrive.net
@@ -6860,7 +6848,6 @@ nftstorage.link
 ng.mil
 nga.mil
 ngensis.com
-nhentai.net
 nhk-ondemand.jp
 nhncorp.jp
 nic.gov
@@ -7122,7 +7109,6 @@ olehd.com
 olehdtv.com
 olelive.com
 olevod.com
-olevod.io
 olevod.tv
 olevodcdn.com
 olevodtv.com
@@ -7222,7 +7208,6 @@ orgfree.com
 oricon.co.jp
 orient-doll.com
 orientaldaily.com.my
-origin-a.akamaihd.net
 origin.com
 origin.tv
 originasserts.akamaized.net
@@ -7298,7 +7283,6 @@ paper.li
 paperb.us
 paradisehill.cc
 paradisepoker.com
-paragon.com
 parity.io
 parkansky.com
 parler.com
@@ -7470,9 +7454,6 @@ playpcesor.com
 plays.com.tw
 playshow.io
 playshowtv.com
-playstation.com
-playstation.net
-playstationnetwork.com
 playwarcraft3.com
 plexvpn.pro
 plm.org.hk
@@ -7808,7 +7789,6 @@ realraptalk.com
 realsexpass.com
 reason.com
 rebatesrule.net
-recaptcha.net
 recoiljs.org
 recordedfuture.com
 recordhistory.org
@@ -8285,7 +8265,6 @@ sneakerskick.com
 sneakme.net
 snowlionpub.com
 sns.id
-snssdk.com
 sntp.uk
 sobees.com
 soc.mil
@@ -8347,7 +8326,6 @@ sony.co.kr
 sony.co.nz
 sony.co.th
 sony.co.uk
-sony.com
 sony.com.ar
 sony.com.au
 sony.com.bo
@@ -8406,7 +8384,6 @@ sonybuilding.jp
 sonyclassics.com
 sonydesign.com
 sonydna.com
-sonyentertainmentnetwork.com
 sonyged.com.cn
 sonyglobalsolutions.jp
 sonykigyo.jp
@@ -8529,9 +8506,6 @@ sstm.moe
 sstmlt.moe
 sstmlt.net
 ssx3.com
-st.dl.bscstorage.net
-st.dl.eccdnx.com
-st.dl.pinyuncloud.com
 stackoverflow.com
 staffhub.ms
 stage64.hk
@@ -8587,11 +8561,9 @@ steampipe-kr.akamaized.net
 steampipe-partner.akamaized.net
 steampipe.akamaized.net
 steampowered.com
-steampowered.com.8686c.com
 steamserver.net
 steamstat.us
 steamstatic.com
-steamstatic.com.8686c.com
 steamstore-a.akamaihd.net
 steamunlocked.net
 steamusercontent-a.akamaihd.net
@@ -9507,7 +9479,6 @@ unodedos.com
 unpo.org
 unravel2.com
 unraveltwo.com
-unrealengine.com
 unrealtournament.com
 unseen.is
 unsplash.com
@@ -10001,7 +9972,6 @@ wjbk.org
 wlx.sowiki.net
 wmflabs.org
 wmfusercontent.org
-wmsjsteam.com
 wn.com
 wnacg.com
 wnacg.org
