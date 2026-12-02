@@ -95,7 +95,7 @@ jobs:
               "🕹️ Game",
               "📺 emby",
               "📺 XPTV",
-              "国内媒体"
+              "🌏 国内媒体",
           ]
 
           OUTPUT_DIR = "smartdns"
@@ -259,18 +259,36 @@ jobs:
           write_domains(OUTPUT_DIRECT_FILE, direct_domains)
           write_domains(OUTPUT_PROXY_FILE, proxy_domains)
 
-          # 8. 交叉检查
+          # 8. 交叉检查：直连优先
           overlap = direct_domains & proxy_domains
+          
+          print("\n==================== 域名统计 ====================")
+          print(f"直连域名数量: {len(direct_domains)}")
+          print(f"代理域名数量（处理前）: {len(proxy_domains)}")
+          print(f"重复域名数量: {len(overlap)}")
+          
+          if overlap:
+              print("\n⚠️ 以下域名同时出现在直连和代理规则中，将以直连为准：")
+              for domain in sorted(overlap):
+                  print(f"  - {domain}")
+          
+              # 从代理集合中剔除冲突域名
+              proxy_domains.difference_update(direct_domains)
+          
+              print(f"\n已从代理集合剔除 {len(overlap)} 个域名。")
+          
+          print(f"\n最终直连域名数量: {len(direct_domains)}")
+          print(f"最终代理域名数量: {len(proxy_domains)}")
+          print("==================================================")
+          
+          # 9. 写入文件（必须在冲突处理之后）
+          write_domains(OUTPUT_DIRECT_FILE, direct_domains)
+          write_domains(OUTPUT_PROXY_FILE, proxy_domains)
 
           print("\n==================== 域名统计 ====================")
           print(f"直连域名数量: {len(direct_domains)}")
           print(f"代理域名数量: {len(proxy_domains)}")
           print(f"重复域名数量: {len(overlap)}")
-
-          if overlap:
-              print("\n⚠️ 以下域名同时出现在直连和代理规则中:")
-              for domain in sorted(overlap):
-                  print(f"  - {domain}")
 
           print("==================================================")
 
